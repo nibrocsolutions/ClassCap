@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16352c">
+  <title>ClassCap</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316352c'/%3E%3Cpath d='M8 20.5h16M10 20.5V14h3v6.5M14.5 20.5V11h3v9.5M19 20.5V15h3v5.5' stroke='%23f3ecdf' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#f3ecdf"/>
+          <path d="M8 23h20M10.5 23V16h4v7M16 23V12h4v11M21.5 23V17h4v6" fill="none" stroke="#16352c" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <p class="eyebrow">Classroom seats</p>
+          <h1 class="wordmark">ClassCap</h1>
+        </div>
+      </div>
+      <p class="tagline">Sign students up for a class. The roster stops at the cap, and a drop opens the seat right away.</p>
+      <button id="add-class-btn" class="button primary" type="button">Add a class</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-catalog">
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter by seats">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-filter="open" aria-pressed="false">Open</button>
+          <button type="button" class="chip" data-filter="almost_full" aria-pressed="false">Almost full</button>
+          <button type="button" class="chip" data-filter="full" aria-pressed="false">Full</button>
+        </div>
+        <label class="search">
+          <span class="visually-hidden">Search classes</span>
+          <input id="search" type="search" placeholder="Search name, teacher, or room" autocomplete="off">
+        </label>
+      </div>
+      <p id="summary" class="summary" aria-live="polite"></p>
+      <div id="cards" class="cards"></div>
+    </section>
+
+    <section id="view-detail" hidden>
+      <a class="back" href="#/">All classes</a>
+      <div id="detail"></div>
+    </section>
+  </main>
+
+  <p id="toast" class="toast" role="status" hidden></p>
+
+  <dialog id="add-dialog" aria-labelledby="add-title">
+    <form id="add-form" method="dialog">
+      <header class="dialog-head">
+        <h2 id="add-title">Add a class</h2>
+        <button type="button" class="icon-button" id="add-close" aria-label="Close">×</button>
+      </header>
+      <label>Class name <input name="name" required maxlength="120" placeholder="Algebra I"></label>
+      <label>Instructor <input name="instructor" required maxlength="120" placeholder="Elena Vasquez"></label>
+      <div class="split">
+        <label>Schedule <input name="schedule" required maxlength="160" placeholder="Tue &amp; Thu, 10:00–11:15"></label>
+        <label>Location <input name="location" required maxlength="120" placeholder="Room 12"></label>
+      </div>
+      <label>Description
+        <textarea name="description" required maxlength="2000" rows="4" placeholder="What students will do in this class."></textarea>
+      </label>
+      <label>Seat cap <input name="capacity" type="number" min="1" max="500" value="12" required></label>
+      <p id="add-error" class="form-error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="button ghost" id="add-cancel">Cancel</button>
+        <button type="submit" class="button primary">Save class</button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript>
+    <p class="noscript">ClassCap needs JavaScript to load the catalog.</p>
+  </noscript>
+  <script src="/static/app.js"></script>
+</body>
+</html>
