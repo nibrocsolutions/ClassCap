@@ -1,0 +1,15 @@
+services:
+  classcap:
+    build: .
+    image: classcap:latest
+    container_name: classcap
+    ports:
+      - "${PORT:-8096}:8000"
+    environment:
+      DATA_DIR: /data
+    volumes:
+      - classcap-data:/data
+    restart: unless-stopped
+
+volumes:
+  classcap-data:
